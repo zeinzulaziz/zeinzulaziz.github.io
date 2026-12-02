@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-26T12:27:00.633Z",
+  "generated": "2026-11-28T09:13:16.953Z",
   "projects": [
     {
       "slug": "diri-insight",
@@ -21,7 +21,7 @@
     {
       "slug": "wordpress",
       "title": "WordPress",
-      "summary": "An academic publishing platform on Qur'anic studies, six years in production on WordPress. Built to be editable by its authors long after handover.",
+      "summary": "An academic publishing platform on Qur'anic studies, live for six years without a rebuild. I kept the plugin stack small, pages under 200 KB, and the content model editable by its authors.",
       "repo": "",
       "demo": "",
       "language": "WordPress",
@@ -38,7 +38,7 @@
     {
       "slug": "harga-pangan",
       "title": "Food Prices",
-      "summary": "A free dashboard that turns East Java producer price data into a seasonal view farmers can plan around.",
+      "summary": "A free dashboard built on SISKAPERBAPO East Java producer prices. Filter by commodity, market, and period, then export the view as PNG, CSV, or a WhatsApp summary.",
       "repo": "harga-pangan",
       "demo": "https://zeinzulaziz.github.io/harga-pangan/",
       "language": "HTML",
@@ -69,8 +69,8 @@
     },
     {
       "slug": "invoice",
-      "title": "Invoice Generator",
-      "summary": "A private invoice workspace for makeup artists and small service businesses: build invoices, send them on WhatsApp, export PDFs, track payments, and keep a synced backup.",
+      "title": "InvoiceMu",
+      "summary": "A private invoice workspace for makeup artists and small service businesses: build invoices, send them on WhatsApp, export PDFs, track payments, and keep records in Cloud Firestore with offline access.",
       "repo": "invoice",
       "demo": "",
       "language": "Vanilla JavaScript + Firebase",

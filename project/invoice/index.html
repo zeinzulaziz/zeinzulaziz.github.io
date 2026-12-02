@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Invoice Generator · Ze.in</title>
-  <meta name="description" content="A private invoice workspace for makeup artists and small service businesses: build invoices, send them on WhatsApp, export PDFs, track payments, and keep a synced backup.">
+  <title>InvoiceMu · Ze.in</title>
+  <meta name="description" content="A private invoice workspace for makeup artists and small service businesses: build invoices, send them on WhatsApp, export PDFs, track payments, and keep records in Cloud Firestore with offline access.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#080d16">
   <link rel="canonical" href="https://zeinzulaziz.github.io/project/invoice/">
-  <meta property="og:title" content="Invoice Generator · Ze.in">
-  <meta property="og:description" content="A private invoice workspace for makeup artists and small service businesses: build invoices, send them on WhatsApp, export PDFs, track payments, and keep a synced backup.">
+  <meta property="og:title" content="InvoiceMu · Ze.in">
+  <meta property="og:description" content="A private invoice workspace for makeup artists and small service businesses: build invoices, send them on WhatsApp, export PDFs, track payments, and keep records in Cloud Firestore with offline access.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zeinzulaziz.github.io/project/invoice/">
   <meta property="og:image" content="https://zeinzulaziz.github.io/assets/img/invoice.webp">
@@ -28,7 +28,7 @@
       } catch (e) {}
     })();
   </script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Invoice Generator","description":"A private invoice workspace for makeup artists and small service businesses: build invoices, send them on WhatsApp, export PDFs, track payments, and keep a synced backup.","url":"https://zeinzulaziz.github.io/project/invoice/","image":"https://zeinzulaziz.github.io/assets/img/invoice.webp","author":{"@type":"Person","name":"Ze.in","url":"https://zeinzulaziz.github.io/"},"keywords":"invoice, firebase, pwa"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"InvoiceMu","description":"A private invoice workspace for makeup artists and small service businesses: build invoices, send them on WhatsApp, export PDFs, track payments, and keep records in Cloud Firestore with offline access.","url":"https://zeinzulaziz.github.io/project/invoice/","image":"https://zeinzulaziz.github.io/assets/img/invoice.webp","author":{"@type":"Person","name":"Ze.in","url":"https://zeinzulaziz.github.io/"},"keywords":"invoice, firebase, pwa"}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -57,13 +57,14 @@
     <div class="container post-container">
       <a class="post-back" href="/#projects">&larr; All projects</a>
       <article>
-        <h1 class="post-title">Invoice Generator</h1>
-        <p class="page-lede">A private invoice workspace for makeup artists and small service businesses: build invoices, send them on WhatsApp, export PDFs, track payments, and keep a synced backup.</p>
+        <h1 class="post-title">InvoiceMu</h1>
+        <p class="page-lede">A private invoice workspace for makeup artists and small service businesses: build invoices, send them on WhatsApp, export PDFs, track payments, and keep records in Cloud Firestore with offline access.</p>
         <div class="post-meta"><span>Vanilla JavaScript + Firebase</span><span>Private project</span></div>
         <div class="post-tags"><span>invoice</span><span>firebase</span><span>pwa</span></div>
         
-        <figure class="project-shot"><img src="/assets/img/invoice.webp" srcset="/assets/img/invoice-200.webp 200w, /assets/img/invoice-400.webp 400w, /assets/img/invoice-800.webp 800w, /assets/img/invoice-1200.webp 1200w" sizes="(min-width: 928px) 832px, 92vw" alt="Screenshot of Invoice Generator" width="1600" height="900" decoding="async"></figure>
-        <div class="prose"><p>Small service businesses lose time at the edge of the work: quoting, sending the invoice, following up, and remembering who paid. Tinara was built for that gap. It keeps the whole path in one place, from the first line item to a PDF sent over WhatsApp, with payment status and a synced backup behind it.</p>
+        <figure class="project-shot"><img src="/assets/img/invoice.webp" srcset="/assets/img/invoice-200.webp 200w, /assets/img/invoice-400.webp 400w, /assets/img/invoice-800.webp 800w, /assets/img/invoice-1200.webp 1200w" sizes="(min-width: 928px) 832px, 92vw" alt="Screenshot of InvoiceMu" width="1600" height="900" decoding="async"></figure>
+        <div class="prose"><p>Small service businesses lose time at the edge of the work: quoting, sending the invoice, following up, and remembering who paid. InvoiceMu was built for that gap. It keeps the whole path in one place, from the first line item to a PDF sent over WhatsApp, with payment status and records stored in Cloud Firestore.</p>
+<p>The workspace is private: each user signs in with their own account, and access details are available on request.</p>
 <p>It creates, sends, and manages invoices for makeup artists and other small service businesses. Built with vanilla JavaScript and Firebase, no build tools, and it installs on phones as a PWA.</p>
 <h2 id="invoice-building"><a class="md-anchor" href="#invoice-building" aria-hidden="true" tabindex="-1">#</a>Invoice building</h2>
 <ul><li>Multi-step invoice form (client, line items, payment) with inline validation</li><li>Invoice numbers that auto-increment from a configurable starting number</li><li>Dynamic service items: name, price, quantity, add or remove rows freely</li><li>Automatic totals: full amount, discounts, down payments, and remaining balance</li><li>Custom notes per invoice</li><li>Live PDF preview beside the form (desktop) or in a modal (mobile)</li></ul>
@@ -78,7 +79,7 @@
 <h2 id="dashboard-and-analytics"><a class="md-anchor" href="#dashboard-and-analytics" aria-hidden="true" tabindex="-1">#</a>Dashboard and analytics</h2>
 <ul><li>Stats: total invoices, total revenue, down payments received, pending settlements</li><li>Client and number search, month filter, date sorting, pagination</li><li>Business analytics: best-selling services, monthly revenue, top clients, payment status distribution</li><li>KPIs: total orders, unique clients, average invoice value</li><li>Automatically rotating motivation cards</li></ul>
 <h2 id="sync-and-data-safety"><a class="md-anchor" href="#sync-and-data-safety" aria-hidden="true" tabindex="-1">#</a>Sync and data safety</h2>
-<ul><li>Multi-user with Firebase Auth (email and password login or registration)</li><li>Per-user data stored in Cloud Firestore plus automatic backups to localStorage</li><li>Offline persistence: the app keeps working without internet</li><li>Field-by-field audit log of every invoice change, searchable and exportable</li></ul>
+<ul><li>Multi-user with Firebase Auth (email and password login or registration)</li><li>Per-user data stored in Cloud Firestore, with offline persistence on the device</li><li>Offline persistence: the app keeps working without internet</li><li>Field-by-field audit log of every invoice change, searchable and exportable</li></ul>
 <h2 id="admin-panel"><a class="md-anchor" href="#admin-panel" aria-hidden="true" tabindex="-1">#</a>Admin panel</h2>
 <ul><li>Create new accounts, enable or disable them, and set admin/user roles</li><li>Reset a user&#39;s password by email</li><li>Export all data: full JSON, CSV for Excel or Sheets, or settings only</li><li>Import invoices from CSV with a preview before anything is written (a ready-to-fill CSV template is included)</li></ul>
 <h2 id="everything-else"><a class="md-anchor" href="#everything-else" aria-hidden="true" tabindex="-1">#</a>Everything else</h2>

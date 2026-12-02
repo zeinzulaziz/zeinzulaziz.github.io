@@ -1,6 +1,50 @@
 {
-  "generated": "2026-11-24T03:59:17.588Z",
+  "generated": "2026-12-02T06:14:59.880Z",
   "posts": [
+    {
+      "slug": "gtm-engineer-vs-growth-engineer",
+      "title": "GTM Engineer vs Growth Engineer: Beda Fokus dan Cara Mulai dari Nol",
+      "date": "2026-12-02",
+      "description": "Dua peran yang sering tertukar: GTM Engineer membangun sistem penjualan, Growth Engineer membangun pertumbuhan produk. Ini bedanya, plus roadmap 90 hari untuk mulai dari nol.",
+      "tags": [
+        "karier",
+        "gtm",
+        "growth"
+      ],
+      "type": "article",
+      "draft": false,
+      "cover": "",
+      "readingTime": 4
+    },
+    {
+      "slug": "invoice-mu",
+      "title": "Building InvoiceMu: From Quote to Follow-Up in One Place",
+      "date": "2026-11-28",
+      "description": "Why I built a private invoice workspace for small service businesses, and what it actually does.",
+      "tags": [
+        "invoice",
+        "firebase",
+        "case study"
+      ],
+      "type": "article",
+      "draft": false,
+      "cover": "",
+      "readingTime": 2
+    },
+    {
+      "slug": "wordpress-platform",
+      "title": "Six Years of WordPress: Keeping a Publishing Platform Alive",
+      "date": "2026-11-28",
+      "description": "What it takes to keep an academic publishing site useful for six years without a rebuild.",
+      "tags": [
+        "wordpress",
+        "case study"
+      ],
+      "type": "article",
+      "draft": false,
+      "cover": "",
+      "readingTime": 2
+    },
     {
       "slug": "panduan-vibe-coding",
       "title": "Panduan Vibe Coding: Aman dan Tidak Salah Arah",

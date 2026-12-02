@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building InvoiceMu: From Quote to Follow-Up in One Place · Ze.in</title>
+  <meta name="description" content="Why I built a private invoice workspace for small service businesses, and what it actually does.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#080d16">
+  <link rel="canonical" href="https://zeinzulaziz.github.io/post/invoice-mu/">
+  <meta property="og:title" content="Building InvoiceMu: From Quote to Follow-Up in One Place">
+  <meta property="og:description" content="Why I built a private invoice workspace for small service businesses, and what it actually does.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://zeinzulaziz.github.io/post/invoice-mu/">
+  <meta property="og:image" content="https://zeinzulaziz.github.io/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-11-28T00:00:00+07:00">
+  <meta property="article:tag" content="invoice">
+  <meta property="article:tag" content="firebase">
+  <meta property="article:tag" content="case study">
+  <link rel="alternate" type="application/atom+xml" title="Blog · Ze.in" href="/feed.xml">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080d16'/%3E%3Ctext x='32' y='46' font-family='Helvetica,Arial,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23ede6d9'%3EZ%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <script>
+    (function () {
+      try {
+        var t = window.localStorage.getItem("theme");
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Building InvoiceMu: From Quote to Follow-Up in One Place","description":"Why I built a private invoice workspace for small service businesses, and what it actually does.","datePublished":"2026-11-28T00:00:00+07:00","author":{"@type":"Person","name":"Ze.in","url":"https://zeinzulaziz.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://zeinzulaziz.github.io/post/invoice-mu/"},"image":"https://zeinzulaziz.github.io/assets/img/og.jpg","keywords":"invoice, firebase, case study"}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Primary">
+      <a class="nav-brand" href="/"><span class="mark" aria-hidden="true"></span>Ze.in</a>
+      <div class="nav-right">
+        <div class="nav-links" id="nav-menu">
+          <a href="/#projects">Projects</a>
+          <a href="/#about">About</a>
+          <a href="/blog.html" class="is-active" aria-current="page">Blog</a>
+          <a href="/#contact">Contact</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg><span class="control-label">Menu</span></button>
+        <button class="control theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main class="post-page" id="main">
+    <div class="container post-container">
+      <a class="post-back" href="/blog.html">&larr; All posts</a>
+      <article>
+        <h1 class="post-title">Building InvoiceMu: From Quote to Follow-Up in One Place</h1>
+        <div class="post-meta"><span>Nov 28, 2026</span><span>2 min read</span></div>
+        <div class="post-tags"><span>invoice</span><span>firebase</span><span>case study</span></div>
+        <div class="prose"><h2 id="the-problem"><a class="md-anchor" href="#the-problem" aria-hidden="true" tabindex="-1">#</a>The problem</h2>
+<p>Small service businesses lose time at the edge of the work: quoting, sending the invoice, following up, and remembering who paid. Makeup artists and similar sole traders often handle that with a spreadsheet, a chat thread, and memory. InvoiceMu was built for that gap.</p>
+<h2 id="what-i-built"><a class="md-anchor" href="#what-i-built" aria-hidden="true" tabindex="-1">#</a>What I built</h2>
+<p>A browser-based workspace that takes an invoice from the first line item to a PDF sent over WhatsApp. It runs on vanilla JavaScript and Firebase with no build step, and installs on phones as a PWA.</p>
+<p><img src="/assets/img/invoice.webp" alt="InvoiceMu invoice dashboard" loading="lazy"></p>
+<p>The main flow covers:</p>
+<ul><li>A multi-step form for client, line items, and payment, with inline validation</li><li>Auto-incrementing invoice numbers and dynamic service rows</li><li>Totals for discounts, down payments, and remaining balance</li><li>Five PDF templates, a custom accent color, and separate logo uploads</li><li>Loyalty discounts that appear as a voucher for returning clients</li><li>WhatsApp sharing with a formatted summary, plus PDF export through jsPDF</li><li>Payment status, client search, month filter, and pagination</li><li>Analytics for best-selling services, monthly revenue, and top clients</li></ul>
+<h2 id="technical-contribution"><a class="md-anchor" href="#technical-contribution" aria-hidden="true" tabindex="-1">#</a>Technical contribution</h2>
+<p>The app uses Firebase Auth for per-user accounts and Cloud Firestore for records, with offline persistence on the device. Every invoice change writes a field-by-field audit log that can be searched and exported. An admin panel can create accounts, set roles, reset passwords by email, export JSON or CSV, and import invoices from CSV with a preview before anything is written.</p>
+<p>Output is escaped with <code>escapeHtml</code>, and storage calls are wrapped in try-catch. The layout is mobile-first, with a sidebar on desktop and bottom navigation on phones.</p>
+<h2 id="what-is-true-today"><a class="md-anchor" href="#what-is-true-today" aria-hidden="true" tabindex="-1">#</a>What is true today</h2>
+<p>The workspace is private. Each user signs in with their own account, and access details are available on request. The full feature list and the current state of the project live on the <a href="/project/invoice/">InvoiceMu project page</a>.</p></div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Ze.in</p>
+      <p><a href="https://github.com/zeinzulaziz/zeinzulaziz.github.io" target="_blank" rel="noopener">Source on GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>
