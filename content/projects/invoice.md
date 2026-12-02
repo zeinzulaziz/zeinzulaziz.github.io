@@ -1,6 +1,6 @@
 ---
-title: "Invoice Generator"
-summary: "A private invoice workspace for makeup artists and small service businesses: build invoices, send them on WhatsApp, export PDFs, track payments, and keep a synced backup."
+title: "InvoiceMu"
+summary: "A private invoice workspace for makeup artists and small service businesses: build invoices, send them on WhatsApp, export PDFs, track payments, and keep records in Cloud Firestore with offline access."
 repo: invoice
 language: Vanilla JavaScript + Firebase
 cover: assets/img/invoice.webp
@@ -9,7 +9,9 @@ tags: ["invoice", "firebase", "pwa"]
 draft: false
 ---
 
-Small service businesses lose time at the edge of the work: quoting, sending the invoice, following up, and remembering who paid. Tinara was built for that gap. It keeps the whole path in one place, from the first line item to a PDF sent over WhatsApp, with payment status and a synced backup behind it.
+Small service businesses lose time at the edge of the work: quoting, sending the invoice, following up, and remembering who paid. InvoiceMu was built for that gap. It keeps the whole path in one place, from the first line item to a PDF sent over WhatsApp, with payment status and records stored in Cloud Firestore.
+
+The workspace is private: each user signs in with their own account, and access details are available on request.
 
 It creates, sends, and manages invoices for makeup artists and other small service businesses. Built with vanilla JavaScript and Firebase, no build tools, and it installs on phones as a PWA.
 
@@ -57,7 +59,7 @@ It creates, sends, and manages invoices for makeup artists and other small servi
 ## Sync and data safety
 
 - Multi-user with Firebase Auth (email and password login or registration)
-- Per-user data stored in Cloud Firestore plus automatic backups to localStorage
+- Per-user data stored in Cloud Firestore, with offline persistence on the device
 - Offline persistence: the app keeps working without internet
 - Field-by-field audit log of every invoice change, searchable and exportable
 

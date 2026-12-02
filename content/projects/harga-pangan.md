@@ -1,6 +1,6 @@
 ---
 title: "Food Prices"
-summary: "A free dashboard that turns East Java producer price data into a seasonal view farmers can plan around."
+summary: "A free dashboard built on SISKAPERBAPO East Java producer prices. Filter by commodity, market, and period, then export the view as PNG, CSV, or a WhatsApp summary."
 date: 2026-10-08
 repo: harga-pangan
 demo: https://zeinzulaziz.github.io/harga-pangan/

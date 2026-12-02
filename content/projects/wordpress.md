@@ -1,6 +1,6 @@
 ---
 title: "WordPress"
-summary: "An academic publishing platform on Qur'anic studies, six years in production on WordPress. Built to be editable by its authors long after handover."
+summary: "An academic publishing platform on Qur'anic studies, live for six years without a rebuild. I kept the plugin stack small, pages under 200 KB, and the content model editable by its authors."
 date: 2026-10-29
 language: WordPress
 tags: ["wordpress", "woocommerce", "performance"]

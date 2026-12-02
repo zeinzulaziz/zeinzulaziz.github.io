@@ -566,7 +566,7 @@ const repoLabels = {
   "diri-insight": "Diri Insight",
   "convert-gold": "Convert Gold",
   "broken-link-checker": "Broken Link Checker",
-  invoice: "Invoice Generator",
+  invoice: "InvoiceMu",
 };
 
 const repoDescriptions = {
@@ -577,8 +577,8 @@ const repoDescriptions = {
   "convert-gold": "Gold price calculator to run quick numbers before trading.",
   invoice:
     "An invoice workspace for small businesses: build and manage invoices, " +
-    "export PDFs, track payments, and keep a cloud backup. Firebase auth keeps " +
-    "each workspace closed.",
+    "export PDFs, track payments, and keep records in Cloud Firestore. " +
+    "Firebase auth keeps each workspace closed.",
 };
 
 /* Work with no public repository. content/repos.json holds what the GitHub API
@@ -605,6 +605,9 @@ const ownedProjects = [
     screenshot: true,
   },
 ];
+
+// Strongest professional proof leads the list. The rest keep their existing order.
+const selectedOrder = ["wordpress", "harga-pangan", "invoice"];
 
 async function readRepos() {
   try {
@@ -651,9 +654,10 @@ function renderProjectCard(repo, pageByName) {
       `</p>`
     : "";
 
+  const metaLabel = isPrivate ? "Private" : caseStudy ? "Case study" : "";
   const meta =
     `<p class="project-meta"><span class="project-lang">${escapeHtml(repo.language || "N/A")}</span>` +
-    `<span>${isPrivate ? "Private" : caseStudy ? "Case study" : `★ ${repo.stargazers_count || 0}`}</span></p>`;
+    (metaLabel ? `<span>${metaLabel}</span>` : "") + `</p>`;
 
   const label = page && page.title ? page.title : repoLabels[name] || name.replace(/[-_]/g, " ");
   const title = titleHref
@@ -692,6 +696,14 @@ function projectCardList(repos) {
   // Curated work leads the list; a real repository of the same name wins.
   const names = new Set(repos.map((r) => r.name));
   const all = ownedProjects.filter((p) => !names.has(p.name)).concat(repos);
+  all.sort((a, b) => {
+    const ai = selectedOrder.indexOf(a.name);
+    const bi = selectedOrder.indexOf(b.name);
+    if (ai === -1 && bi === -1) return 0;
+    if (ai === -1) return 1;
+    if (bi === -1) return -1;
+    return ai - bi;
+  });
   return {
     count: all.length,
     cards: all.map((repo) => renderProjectCard(repo, pageByName)),
