@@ -1,6 +1,40 @@
 {
-  "generated": "2026-11-28T09:13:16.953Z",
+  "generated": "2026-12-10T15:39:58.973Z",
   "projects": [
+    {
+      "slug": "opencode-free-ranking",
+      "title": "ZENFREE",
+      "summary": "Free OpenCode Zen and OpenRouter models, refreshed daily and ranked by the Artificial Analysis Intelligence Index.",
+      "repo": "opencode-free-ranking",
+      "demo": "https://zeinzulaziz.github.io/opencode-free-ranking/",
+      "language": "JavaScript",
+      "cover": "assets/img/opencode-free-ranking.webp",
+      "private": false,
+      "tags": [
+        "opencode",
+        "ranking",
+        "static-site"
+      ],
+      "date": "2026-12-10",
+      "draft": false
+    },
+    {
+      "slug": "invoice",
+      "title": "InvoiceMu",
+      "summary": "A private invoice workspace for makeup artists and small service businesses: build invoices, send them on WhatsApp, export PDFs, track payments, and keep records in Cloud Firestore with offline access.",
+      "repo": "invoice",
+      "demo": "",
+      "language": "Vanilla JavaScript + Firebase",
+      "cover": "assets/img/invoice.webp",
+      "private": true,
+      "tags": [
+        "invoice",
+        "firebase",
+        "pwa"
+      ],
+      "date": "2026-11-28",
+      "draft": false
+    },
     {
       "slug": "diri-insight",
       "title": "Diri Insight",
@@ -23,7 +57,7 @@
       "title": "WordPress",
       "summary": "An academic publishing platform on Qur'anic studies, live for six years without a rebuild. I kept the plugin stack small, pages under 200 KB, and the content model editable by its authors.",
       "repo": "",
-      "demo": "",
+      "demo": "https://studitafsir.com/",
       "language": "WordPress",
       "cover": "",
       "private": false,
@@ -64,24 +98,24 @@
         "calculator",
         "gold"
       ],
-      "date": "",
+      "date": "2026-06-12",
       "draft": false
     },
     {
-      "slug": "invoice",
-      "title": "InvoiceMu",
-      "summary": "A private invoice workspace for makeup artists and small service businesses: build invoices, send them on WhatsApp, export PDFs, track payments, and keep records in Cloud Firestore with offline access.",
-      "repo": "invoice",
-      "demo": "",
-      "language": "Vanilla JavaScript + Firebase",
-      "cover": "assets/img/invoice.webp",
-      "private": true,
+      "slug": "broken-link-checker",
+      "title": "Broken Link Checker",
+      "summary": "A self-hosted crawler that finds broken internal and external links, reports a status code for each, and exports the results as CSV or JSON.",
+      "repo": "broken-link-checker",
+      "demo": "https://broken-link-checker-sepia.vercel.app",
+      "language": "JavaScript",
+      "cover": "assets/img/broken-link-checker.webp",
+      "private": false,
       "tags": [
-        "invoice",
-        "firebase",
-        "pwa"
+        "crawler",
+        "seo",
+        "node"
       ],
-      "date": "",
+      "date": "2025-11-03",
       "draft": false
     }
   ]

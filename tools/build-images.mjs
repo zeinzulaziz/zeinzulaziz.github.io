@@ -30,6 +30,7 @@ const JOBS = [
   { name: "diri-insight" },
   { name: "convert-gold" },
   { name: "broken-link-checker" },
+  { name: "opencode-free-ranking" },
   // Shown at 15rem (240px) at most, so one small step is enough.
   { name: "avatar-anime", widths: [240] },
 ];

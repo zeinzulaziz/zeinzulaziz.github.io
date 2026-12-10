@@ -2,6 +2,7 @@
 title: "WordPress"
 summary: "An academic publishing platform on Qur'anic studies, live for six years without a rebuild. I kept the plugin stack small, pages under 200 KB, and the content model editable by its authors."
 date: 2026-10-29
+demo: https://studitafsir.com/
 language: WordPress
 tags: ["wordpress", "woocommerce", "performance"]
 draft: false

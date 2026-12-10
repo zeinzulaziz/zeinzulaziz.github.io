@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Broken Link Checker · Ze.in</title>
+  <meta name="description" content="A self-hosted crawler that finds broken internal and external links, reports a status code for each, and exports the results as CSV or JSON.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#080d16">
+  <link rel="canonical" href="https://zeinzulaziz.github.io/project/broken-link-checker/">
+  <meta property="og:title" content="Broken Link Checker · Ze.in">
+  <meta property="og:description" content="A self-hosted crawler that finds broken internal and external links, reports a status code for each, and exports the results as CSV or JSON.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zeinzulaziz.github.io/project/broken-link-checker/">
+  <meta property="og:image" content="https://zeinzulaziz.github.io/assets/img/broken-link-checker.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/atom+xml" title="Blog · Ze.in" href="/feed.xml">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080d16'/%3E%3Ctext x='32' y='46' font-family='Helvetica,Arial,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23ede6d9'%3EZ%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <script>
+    (function () {
+      try {
+        var t = window.localStorage.getItem("theme");
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Broken Link Checker","description":"A self-hosted crawler that finds broken internal and external links, reports a status code for each, and exports the results as CSV or JSON.","url":"https://broken-link-checker-sepia.vercel.app","image":"https://zeinzulaziz.github.io/assets/img/broken-link-checker.webp","codeRepository":"https://github.com/zeinzulaziz/broken-link-checker","author":{"@type":"Person","name":"Ze.in","url":"https://zeinzulaziz.github.io/"},"keywords":"crawler, seo, node"}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Primary">
+      <a class="nav-brand" href="/"><span class="mark" aria-hidden="true"></span>Ze.in</a>
+      <div class="nav-right">
+        <div class="nav-links" id="nav-menu">
+          <a href="/#projects" class="is-active" aria-current="page">Projects</a>
+          <a href="/#about">About</a>
+          <a href="/blog.html">Blog</a>
+          <a href="/#contact">Contact</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg><span class="control-label">Menu</span></button>
+        <button class="control theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main class="post-page project-page" id="main">
+    <div class="container post-container">
+      <a class="post-back" href="/#projects">&larr; All projects</a>
+      <article>
+        <h1 class="post-title">Broken Link Checker</h1>
+        <p class="page-lede">A self-hosted crawler that finds broken internal and external links, reports a status code for each, and exports the results as CSV or JSON.</p>
+        <div class="post-meta"><span>JavaScript</span><span>Public repository</span><span>Nov 3, 2025</span></div>
+        <div class="post-tags"><span>crawler</span><span>seo</span><span>node</span></div>
+        <div class="action-row project-actions"><a class="btn btn-primary" href="https://broken-link-checker-sepia.vercel.app" target="_blank" rel="noopener">Open live demo</a><a class="btn btn-ghost" href="https://github.com/zeinzulaziz/broken-link-checker" target="_blank" rel="noopener">Repository</a></div>
+        <figure class="project-shot"><img src="/assets/img/broken-link-checker.webp" srcset="/assets/img/broken-link-checker-200.webp 200w, /assets/img/broken-link-checker-400.webp 400w" sizes="(min-width: 928px) 832px, 92vw" alt="Screenshot of Broken Link Checker" width="640" height="360" decoding="async"></figure>
+        <div class="prose"><p>Broken links are cheap to fix and easy to ignore, so they tend to stay broken for years. Broken Link Checker crawls a site from a start URL, follows its internal links, and checks every link it finds in parallel, internal and external. Each result carries an HTTP status code and an error message, and the report can be exported as CSV or JSON to hand to whoever has to fix them.</p>
+<p>The crawl shows live progress while it runs. Results live in memory for the length of the job: there is no database and no persistence, so restarting the process loses the report. There is no auth either. It is a local tool, and JavaScript-heavy sites will under-report because the crawl only sees the HTML.</p>
+<h2 id="stack"><a class="md-anchor" href="#stack" aria-hidden="true" tabindex="-1">#</a>Stack</h2>
+<p>Node and Express, with axios for requests, cheerio for parsing, and url-parse for normalising URLs. A vercel.json is included so the API runs as a serverless function.</p></div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Ze.in</p>
+      <p><a href="https://github.com/zeinzulaziz/zeinzulaziz.github.io" target="_blank" rel="noopener">Source on GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 ---
 title: "InvoiceMu"
 summary: "A private invoice workspace for makeup artists and small service businesses: build invoices, send them on WhatsApp, export PDFs, track payments, and keep records in Cloud Firestore with offline access."
+date: 2026-11-28
 repo: invoice
 language: Vanilla JavaScript + Firebase
 cover: assets/img/invoice.webp

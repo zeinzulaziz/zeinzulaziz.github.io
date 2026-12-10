@@ -1,6 +1,7 @@
 ---
 title: "Convert Gold"
 summary: "A gold price calculator that turns USD per troy ounce into rupiah per gram, with entry, target, and stop-loss levels."
+date: 2026-06-12
 repo: convert-gold
 demo: https://zeinzulaziz.github.io/convert-gold/
 language: HTML
