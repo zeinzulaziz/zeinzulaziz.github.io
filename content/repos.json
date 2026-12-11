@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T00:20:20.030Z",
+  "generated": "2026-12-11T16:31:36.619Z",
   "repos": [
     {
       "name": "harga-pangan",
@@ -7,6 +7,13 @@
       "stargazers_count": 1,
       "description": "Dashboard harga produsen pangan Jawa Timur (SISKAPERBAPO) dan kalkulator waktu tanam",
       "homepage": "https://zeinzulaziz.github.io/harga-pangan/"
+    },
+    {
+      "name": "kalkulator-keramik",
+      "language": "CSS",
+      "stargazers_count": 0,
+      "description": null,
+      "homepage": null
     },
     {
       "name": "opencode-free-ranking",
