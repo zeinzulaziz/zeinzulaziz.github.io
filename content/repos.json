@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T15:42:57.324Z",
+  "generated": "2026-12-11T00:20:20.030Z",
   "repos": [
     {
       "name": "harga-pangan",
@@ -10,7 +10,7 @@
     },
     {
       "name": "opencode-free-ranking",
-      "language": "JavaScript",
+      "language": "HTML",
       "stargazers_count": 0,
       "description": null,
       "homepage": "https://zeinzulaziz.github.io/opencode-free-ranking/"
