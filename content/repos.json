@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T16:11:06.986Z",
+  "generated": "2026-12-14T06:31:26.627Z",
   "repos": [
     {
       "name": "harga-pangan",
@@ -10,17 +10,10 @@
     },
     {
       "name": "kalkulator-keramik",
-      "language": "CSS",
+      "language": "JavaScript",
       "stargazers_count": 0,
       "description": null,
       "homepage": null
-    },
-    {
-      "name": "opencode-free-ranking",
-      "language": "HTML",
-      "stargazers_count": 0,
-      "description": null,
-      "homepage": "https://zeinzulaziz.github.io/opencode-free-ranking/"
     },
     {
       "name": "convert-gold",
@@ -28,6 +21,13 @@
       "stargazers_count": 0,
       "description": "USD/oz to Rp/gram gold calculator with entry, target, and stop-loss — live FX and Indonesian retail prices.",
       "homepage": "https://zeinzulaziz.github.io/convert-gold/"
+    },
+    {
+      "name": "opencode-free-ranking",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "description": null,
+      "homepage": "https://zeinzulaziz.github.io/opencode-free-ranking/"
     },
     {
       "name": "diri-insight",
