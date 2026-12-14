@@ -1,6 +1,22 @@
 {
-  "generated": "2026-12-10T15:39:58.973Z",
+  "generated": "2026-12-14T13:46:31.017Z",
   "projects": [
+    {
+      "slug": "kalkulator-keramik",
+      "title": "Ceramic Tile Calculator",
+      "summary": "A static calculator that estimates ceramic tile boxes, mortar, grout, floor leveling material, skirting, and total material cost for a room.",
+      "repo": "kalkulator-keramik",
+      "demo": "https://zeinzulaziz.github.io/kalkulator-keramik/",
+      "language": "JavaScript",
+      "cover": "assets/img/kalkulator-keramik.webp",
+      "private": false,
+      "tags": [
+        "calculator",
+        "construction"
+      ],
+      "date": "2026-12-14",
+      "draft": false
+    },
     {
       "slug": "opencode-free-ranking",
       "title": "ZENFREE",

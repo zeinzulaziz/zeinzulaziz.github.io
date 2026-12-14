@@ -31,6 +31,7 @@ const JOBS = [
   { name: "convert-gold" },
   { name: "broken-link-checker" },
   { name: "opencode-free-ranking" },
+  { name: "kalkulator-keramik" },
   // Shown at 15rem (240px) at most, so one small step is enough.
   { name: "avatar-anime", widths: [240] },
 ];

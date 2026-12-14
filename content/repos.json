@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T06:31:26.627Z",
+  "generated": "2026-12-14T13:46:30.569Z",
   "repos": [
     {
       "name": "harga-pangan",
@@ -7,6 +7,13 @@
       "stargazers_count": 1,
       "description": "Dashboard harga produsen pangan Jawa Timur (SISKAPERBAPO) dan kalkulator waktu tanam",
       "homepage": "https://zeinzulaziz.github.io/harga-pangan/"
+    },
+    {
+      "name": "opencode-free-ranking",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "description": null,
+      "homepage": "https://zeinzulaziz.github.io/opencode-free-ranking/"
     },
     {
       "name": "kalkulator-keramik",
@@ -21,13 +28,6 @@
       "stargazers_count": 0,
       "description": "USD/oz to Rp/gram gold calculator with entry, target, and stop-loss — live FX and Indonesian retail prices.",
       "homepage": "https://zeinzulaziz.github.io/convert-gold/"
-    },
-    {
-      "name": "opencode-free-ranking",
-      "language": "HTML",
-      "stargazers_count": 0,
-      "description": null,
-      "homepage": "https://zeinzulaziz.github.io/opencode-free-ranking/"
     },
     {
       "name": "diri-insight",
