@@ -140,7 +140,7 @@ Layer order, bottom to top: the paper ground, smoke layer A (`html::before`,
 z-index 0), smoke layer B (`body::before`, z-index 0), the vignette with the
 grain dots drawn on top of it (`body::after`, z-index 2 — merged so the
 second smoke layer had a pseudo to live in), the page content (z-index 3), the
-header (z-index 50), the loading veil (`html::after`, z-index 1000).
+header (z-index 50), the boot overlay (`.boot`, z-index 1000).
 
 Two owner-requested additions, November 2026. The **smoke** (`html::before` + `body::before`) is the owner's nod to a
 favourite CodePen (alexaluthor/pen/bGBjRdp), which is a `<video>` from
@@ -149,19 +149,22 @@ pure CSS: two counter-drifting layers of big soft blobs, so the motion parallax
 reads as rising smoke rather than a sliding gradient. Ink-tinted mist blobs
 (`color-mix` against `--ink`, both themes adapt) plus copper embers drawn straight from `--accent` (~13–22%) —
 no blur pass, 22s and 32s transform-only alternate loops. Replaces the earlier
-single-layer aurora/smoke washes. The **loading veil** (`html::after`) is a pure-CSS
-intro: copper dot, a 180px copper line sweeping a hairline track, then the veil
-clears via a 1.05s timed `forwards` animation. No JS knows when load
-finishes, so it is deliberately short rather than accurate. Both are
-`pointer-events: none`, and both collapse under `prefers-reduced-motion`.
+single-layer aurora/smoke washes. The **boot sequence** (`.boot`) is a pure-CSS
+intro: the instrument's nameplate (the nav brand's copper dot and a tracked mono
+`ZE.IN`) over a single copper seam. The seam draws to a short measure, then the
+screen, held shut by two `surface` panels, splits along it and opens on the page.
+No JS knows when load finishes, so it is one 1.2s timed `forwards` sequence rather
+than a progress bar pretending to measure something, and the opening chapter's
+entrance waits on the same clock instead of performing behind it. Both layers are
+`pointer-events: none`, and both are removed under `prefers-reduced-motion`.
 (The `data-motion` localStorage toggle was removed in November 2026; motion
 reduction now follows only the OS-level `prefers-reduced-motion`.)
 
 ## Motion
 
 - Two counter-drifting smoke layers behind the page (22s / 32s, alternate).
-Nothing on the page moves except in response to scroll, and the loading veil
-clears on its own short timer.
+Nothing on the page moves except in response to scroll, and the boot sequence
+runs on its own short timer before the page is handed over.
 - Chapter state is CSS. Each chapter declares a `view-timeline` of its own;
   `timeline-scope` on `html` lifts those names to the document; and the nav
   highlight reads the chapter it belongs to. A registered `--lit` property
@@ -236,9 +239,9 @@ Recorded so they are decisions, not accidents:
 
 1. Two themes. The reference is dark only; this site keeps its light theme and
    the toggle, so both are designed and measured (see Palette).
-2. No loading screen. The reference gates the page behind a progress overlay
-   while its scene boots. Nothing here needs to boot: this is static HTML and a
-   stylesheet, so a progress bar would be theatre.
+2. No progress screen. The reference gates the page behind a progress overlay
+   while its scene boots, with a percentage that measures nothing on a static
+   page. The intro here claims no progress: a nameplate, a seam, a 1.2s lid.
 3. Type: our own display face (Space Grotesk) and our own mono (IBM Plex Mono),
    but body copy stays IBM Plex Sans rather than the display face.
 4. No object behind the page. The reference keeps a drawn eclipse as its one

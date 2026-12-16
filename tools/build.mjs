@@ -276,6 +276,11 @@ function renderArticlePage(post) {
   <script type="application/ld+json">${articleJsonLd(post)}</script>
 </head>
 <body>
+  <div class="boot" aria-hidden="true">
+    <span class="boot-mark"></span>
+    <span class="boot-name">Ze.in</span>
+    <span class="boot-seam"></span>
+  </div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -485,6 +490,11 @@ function renderProjectPage(project) {
   <script type="application/ld+json">${projectJsonLd(project)}</script>
 </head>
 <body>
+  <div class="boot" aria-hidden="true">
+    <span class="boot-mark"></span>
+    <span class="boot-name">Ze.in</span>
+    <span class="boot-seam"></span>
+  </div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">

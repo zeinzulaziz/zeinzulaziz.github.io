@@ -186,48 +186,143 @@ body::before {
   to { transform: translate3d(-9%, -7%, 0) scale(1); }
 }
 
-/* Loading veil: a pure-CSS intro, no JS to know when load finishes, so it
-   plays one short timed sequence and leaves. Copper dot with a halo, a 180px
-   copper line sweeping across a hairline track, then the veil clears. The
-   whole overlay is pointer-events: none, and ends visibility: hidden, so it
-   can never trap a click or a screen reader. */
-html::after {
-  content: "";
+/* Boot sequence: the instrument's nameplate, then the lid opens along a seam.
+   No JS knows when the page has loaded, so this is one timed 1.2s lid rather
+   than a progress bar pretending to measure something. Two surface panels
+   hold the screen shut; the copper seam between them is the page's one light
+   source, and it widens until it cuts the screen open. The nameplate leaves
+   before the lid moves, so no label floats over the page as it arrives. The
+   overlay is pointer-events: none and ends visibility: hidden, so it can never
+   trap a click, a tab stop or a screen reader. The hero copy waits on the same
+   clock (see the opening chapter below), so the page arrives as the lid opens
+   instead of performing behind it. */
+.boot {
   position: fixed;
   inset: 0;
   z-index: 1000;
   pointer-events: none;
-  background-color: var(--paper);
-  background-image:
-    radial-gradient(circle, var(--accent) 0 4px, transparent 5px),
-    radial-gradient(circle, color-mix(in srgb, var(--accent) 38%, transparent) 0 12px, transparent 13px),
-    linear-gradient(90deg, var(--accent), var(--accent)),
-    linear-gradient(90deg, var(--line), var(--line));
-  background-position:
-    50% 44%, 50% 44%, 50% 57%, 50% 57%;
-  background-repeat: no-repeat;
-  background-size:
-    13px 13px, 42px 42px, 0 2px, 180px 2px;
-  animation: loader-done 1.05s var(--ease) forwards;
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  gap: 0.7rem;
+  /* Lifts the nameplate clear of the seam sitting at 50%. */
+  padding-bottom: 4.4rem;
+  animation: boot-clear 1.25s linear forwards;
 }
 
-@keyframes loader-done {
-  0% {
-    background-size: 13px 13px, 42px 42px, 0 2px, 180px 2px;
-    opacity: 1;
-    visibility: visible;
-  }
-  40% {
-    background-size: 13px 13px, 42px 42px, 180px 2px, 180px 2px;
-    opacity: 1;
-    visibility: visible;
-  }
-  60% { opacity: 1; }
-  100% {
-    background-size: 13px 13px, 42px 42px, 180px 2px, 180px 2px;
-    opacity: 0;
-    visibility: hidden;
-  }
+.boot::before,
+.boot::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  /* Just over half: the two lids overlap by a hair at rest, so no subpixel
+     line of the page can leak between them while they hold. */
+  height: 50.15%;
+  /* A step above the page, like every other panel in the system: the lid has
+     to read as a lid, or opening it is invisible against its own ground. */
+  background: var(--surface);
+  animation-duration: 1.2s;
+  /* A shutter has weight: it starts, travels, settles. --ease is nearly
+     instant at the start, which read as a snap rather than an opening. */
+  animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  animation-fill-mode: both;
+}
+
+.boot::before {
+  top: 0;
+  animation-name: boot-lid-up;
+}
+
+.boot::after {
+  bottom: 0;
+  animation-name: boot-lid-down;
+}
+
+/* The nameplate: the nav brand's copper source and mono bookkeeping, quiet
+   enough to read as the instrument's label rather than a second logo. */
+.boot-mark,
+.boot-name,
+.boot-seam {
+  position: relative;
+  z-index: 2;
+}
+
+.boot-mark,
+.boot-name {
+  animation:
+    boot-in 0.42s var(--ease) 40ms both,
+    boot-out 0.16s linear 470ms forwards;
+}
+
+.boot-mark {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.boot-name {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.42em;
+  /* Tracking adds a trailing gap; this puts the word back on centre. */
+  text-indent: 0.42em;
+  color: var(--ink-faint);
+}
+
+.boot-seam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: translateX(-50%);
+  animation: boot-seam 1.2s var(--ease) both;
+}
+
+@keyframes boot-in {
+  from { opacity: 0; letter-spacing: 0.86em; }
+  to { opacity: 1; letter-spacing: 0.42em; }
+}
+
+@keyframes boot-out {
+  to { opacity: 0; }
+}
+
+/* The seam draws to a short measure, holds while the nameplate leaves, then
+   runs the full width as the lid opens and goes out with it. */
+@keyframes boot-seam {
+  /* Eased only while it draws; the widening has to track the lid's own
+     travel, so that stretch stays even. */
+  0% { width: 0; opacity: 1; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  24%, 50% { width: min(240px, 46vw); opacity: 1; animation-timing-function: linear; }
+  88% { width: 100%; opacity: 1; animation-timing-function: linear; }
+  100% { width: 100%; opacity: 0; }
+}
+
+@keyframes boot-lid-up {
+  0%, 50% { transform: none; }
+  100% { transform: translate3d(0, -100%, 0); }
+}
+
+@keyframes boot-lid-down {
+  0%, 50% { transform: none; }
+  100% { transform: translate3d(0, 100%, 0); }
+}
+
+/* Visibility is discrete: it flips at the midpoint of the last keyframe
+   segment, which is why this is a 1.25s fade-out rather than a 1ms animation
+   delayed by 1.2s. A frame never lands exactly on progress 1, so the shorter
+   version kept reporting visible. */
+@keyframes boot-clear {
+  0%, 99% { visibility: visible; }
+  100% { visibility: hidden; }
 }
 
 h1, h2, h3, h4 {
@@ -1625,7 +1720,9 @@ main,
 @media (prefers-reduced-motion: no-preference) {
   #opening .rise-in {
     animation: rise 0.85s var(--ease) both;
-    animation-delay: calc(80ms + var(--i, 0) * 90ms);
+    /* Starts while the boot lid is parting (0.72s in), so the word rise is
+       seen rather than spent behind the overlay. */
+    animation-delay: calc(820ms + var(--i, 0) * 90ms);
   }
 }
 
@@ -1640,7 +1737,8 @@ main,
 @media (prefers-reduced-motion: no-preference) {
   #opening .reveal {
     animation: reveal-in 0.7s var(--ease) both;
-    animation-delay: var(--d, 0ms);
+    /* Same handoff as the heading: the hero settles as the lid opens. */
+    animation-delay: calc(880ms + var(--d, 0ms));
   }
 }
 
@@ -1748,18 +1846,16 @@ main,
     min-height: 0;
   }
 
-  /* The smoke holds still; the veil clears immediately rather than
-     sweeping. The blanket rule above also squashes durations — this makes the
-     intent explicit. */
+  /* The smoke holds still. The boot overlay is not shortened but removed
+     outright below: a one-frame flash of the lid would be worse than no lid. */
   html::before,
   body::before {
     animation: none;
   }
 
-  html::after {
-    animation: none;
-    opacity: 0;
-    visibility: hidden;
+  /* No boot sequence at all: the page is simply already there. */
+  .boot {
+    display: none;
   }
 
   *,
