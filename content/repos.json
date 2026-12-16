@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T00:30:47.537Z",
+  "generated": "2026-12-16T09:36:04.366Z",
   "repos": [
     {
       "name": "harga-pangan",
@@ -9,11 +9,11 @@
       "homepage": "https://zeinzulaziz.github.io/harga-pangan/"
     },
     {
-      "name": "convert-gold",
-      "language": "HTML",
+      "name": "diri-insight",
+      "language": "JavaScript",
       "stargazers_count": 0,
-      "description": "USD/oz to Rp/gram gold calculator with entry, target, and stop-loss — live FX and Indonesian retail prices.",
-      "homepage": "https://zeinzulaziz.github.io/convert-gold/"
+      "description": "Alat refleksi diri berbahasa Indonesia: 70 pertanyaan, 8 dimensi, narasi hasil.",
+      "homepage": null
     },
     {
       "name": "opencode-free-ranking",
@@ -23,17 +23,17 @@
       "homepage": "https://zeinzulaziz.github.io/opencode-free-ranking/"
     },
     {
+      "name": "convert-gold",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "description": "USD/oz to Rp/gram gold calculator with entry, target, and stop-loss — live FX and Indonesian retail prices.",
+      "homepage": "https://zeinzulaziz.github.io/convert-gold/"
+    },
+    {
       "name": "kalkulator-keramik",
       "language": "JavaScript",
       "stargazers_count": 0,
       "description": null,
-      "homepage": null
-    },
-    {
-      "name": "diri-insight",
-      "language": "JavaScript",
-      "stargazers_count": 0,
-      "description": "Alat refleksi diri berbahasa Indonesia: 70 pertanyaan, 8 dimensi, narasi hasil.",
       "homepage": null
     },
     {
