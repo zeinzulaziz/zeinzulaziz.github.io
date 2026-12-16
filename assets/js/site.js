@@ -90,10 +90,40 @@
     if (el) el.textContent = String(new Date().getFullYear());
   }
 
+  /* ---------- local clock (hero readout) ---------- */
+
+  // Real time in the visitor's browser, formatted for the owner's zone
+  // (East Java, GMT+7). The markup already says GMT+7, so a browser without
+  // Intl or a blocked Intl data path just keeps the static fallback.
+  function initClock() {
+    var el = document.getElementById("localClock");
+    if (!el || !window.Intl || !Intl.DateTimeFormat) return;
+    var zone = el.getAttribute("data-tz") || "Asia/Jakarta";
+    var fmt;
+    try {
+      fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: zone,
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+    } catch (err) {
+      return;
+    }
+    function tick() {
+      var now = new Date();
+      el.textContent = fmt.format(now) + " WIB";
+      el.setAttribute("datetime", now.toISOString());
+    }
+    tick();
+    window.setInterval(tick, 10000);
+  }
+
   function init() {
     initTheme();
     initNav();
     setYear();
+    initClock();
     initAnalytics();
   }
 

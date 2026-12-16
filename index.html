@@ -81,6 +81,13 @@
     <div class="progress" aria-hidden="true"><span></span></div>
   </header>
 
+  <nav class="chapter-rail" aria-label="Chapters">
+    <a href="#opening"><span class="rail-num">00</span><span class="rail-name">Opening</span></a>
+    <a href="#projects"><span class="rail-num">01</span><span class="rail-name">Work</span></a>
+    <a href="#about"><span class="rail-num">02</span><span class="rail-name">About</span></a>
+    <a href="#contact"><span class="rail-num">03</span><span class="rail-name">Contact</span></a>
+  </nav>
+
   <main id="main">
     <section class="chapter chapter-full" id="opening" data-chapter="Opening">
       <div class="pin">
@@ -110,17 +117,25 @@
                   <dd>East Java, Indonesia</dd>
                 </div>
                 <div class="spec-item">
+                  <dt>Local</dt>
+                  <dd><time id="localClock" data-tz="Asia/Jakarta">GMT+7</time></dd>
+                </div>
+                <div class="spec-item">
                   <dt>Work</dt>
                   <dd>WordPress Developer at Fanaloka</dd>
                 </div>
                 <div class="spec-item">
                   <dt>Status</dt>
-                  <dd>Available for freelance</dd>
+                  <dd><span class="live-dot" aria-hidden="true"></span>Available for freelance</dd>
                 </div>
               </dl>
             </div>
           </div>
         </div>
+        <a class="scroll-cue" href="#projects">
+          <span class="scroll-cue-label">Scroll</span>
+          <span class="scroll-cue-line" aria-hidden="true"><span></span></span>
+        </a>
       </div>
     </section>
 
@@ -259,39 +274,44 @@
     <section class="chapter chapter-full" id="contact" data-chapter="Contact">
       <div class="pin">
         <div class="container">
-          <p class="eyebrow reveal">
-            <span class="index">03</span>
-            <span class="bar" aria-hidden="true"></span>
-            Contact
-          </p>
-          <h2 class="contact-title display"><span class="rise" style="--i:0"><span class="rise-in">Let's</span></span> <span class="rise" style="--i:1"><span class="rise-in">talk.</span></span></h2>
-          <p class="lede reveal" style="--d:120ms">
-            I take on freelance WordPress and WooCommerce work: builds, fixes,
-            performance, and audits. Remote from East Java (GMT+7). For a
-            first note, send the site or problem, the timeline, and a rough
-            budget range. I'll reply with scope and estimate.
-          </p>
-          <ol class="process reveal" style="--d:160ms" aria-label="How a project starts">
-            <li>
-              <span class="process-num">01</span>
-              <span class="process-title">Brief</span>
-              <span class="process-copy">You send the site, problem, timeline, and rough budget range.</span>
-            </li>
-            <li>
-              <span class="process-num">02</span>
-              <span class="process-title">Scope</span>
-              <span class="process-copy">I reply with what is in, what is out, estimate, and timing.</span>
-            </li>
-            <li>
-              <span class="process-num">03</span>
-              <span class="process-title">Build</span>
-              <span class="process-copy">I ship in small steps, then hand over links, access, and notes.</span>
-            </li>
-          </ol>
-          <div class="action-row reveal" style="--d:220ms">
-            <a class="btn btn-primary" href="mailto:zeinzulaziz@gmail.com?subject=Freelance%20project&amp;body=Site%20or%20product%3A%0AProblem%3A%0ATimeline%3A%0ABudget%20range%3A%0A">Email me</a>
-            <a class="btn btn-ghost" href="https://github.com/zeinzulaziz" target="_blank" rel="noopener">GitHub</a>
-            <a class="text-link" href="https://www.linkedin.com/in/zeinzulaziz/" target="_blank" rel="noopener">LinkedIn</a>
+          <div class="contact-grid">
+            <p class="eyebrow reveal">
+              <span class="index">03</span>
+              <span class="bar" aria-hidden="true"></span>
+              Contact
+            </p>
+            <h2 class="contact-title display"><span class="rise" style="--i:0"><span class="rise-in">Let's</span></span> <span class="rise" style="--i:1"><span class="rise-in">talk.</span></span></h2>
+            <p class="lede reveal" style="--d:120ms">
+              I take on freelance WordPress and WooCommerce work: builds, fixes,
+              performance, and audits. Remote from East Java (GMT+7). For a
+              first note, send the site or problem, the timeline, and a rough
+              budget range. I'll reply with scope and estimate.
+            </p>
+            <div class="contact-side reveal" style="--d:200ms">
+              <h3 class="mini-title" id="process-title">How a project starts</h3>
+              <ol class="process" aria-labelledby="process-title">
+                <li>
+                  <span class="process-num">01</span>
+                  <span class="process-title">Brief</span>
+                  <span class="process-copy">You send the site, problem, timeline, and rough budget range.</span>
+                </li>
+                <li>
+                  <span class="process-num">02</span>
+                  <span class="process-title">Scope</span>
+                  <span class="process-copy">I reply with what is in, what is out, estimate, and timing.</span>
+                </li>
+                <li>
+                  <span class="process-num">03</span>
+                  <span class="process-title">Build</span>
+                  <span class="process-copy">I ship in small steps, then hand over links, access, and notes.</span>
+                </li>
+              </ol>
+            </div>
+            <div class="action-row reveal" style="--d:220ms">
+              <a class="btn btn-primary" href="mailto:zeinzulaziz@gmail.com?subject=Freelance%20project&amp;body=Site%20or%20product%3A%0AProblem%3A%0ATimeline%3A%0ABudget%20range%3A%0A">Email me</a>
+              <a class="btn btn-ghost" href="https://github.com/zeinzulaziz" target="_blank" rel="noopener">GitHub</a>
+              <a class="text-link" href="https://www.linkedin.com/in/zeinzulaziz/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
           </div>
         </div>
       </div>
