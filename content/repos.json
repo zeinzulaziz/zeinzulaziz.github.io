@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T12:31:44.796Z",
+  "generated": "2026-12-16T21:49:40.431Z",
   "repos": [
     {
       "name": "harga-pangan",
@@ -13,7 +13,7 @@
       "language": "JavaScript",
       "stargazers_count": 0,
       "description": "Alat refleksi diri berbahasa Indonesia: 70 pertanyaan, 8 dimensi, narasi hasil.",
-      "homepage": null
+      "homepage": "https://zeinzulaziz.github.io/diri-insight/"
     },
     {
       "name": "opencode-free-ranking",
