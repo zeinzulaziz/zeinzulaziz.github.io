@@ -459,8 +459,8 @@ main,
   gap: 1.1rem;
 }
 
-nav-right button{
-   border: 0;
+nav-right button.control{
+   border: 0 !important;
 }
 
 .nav-links {
