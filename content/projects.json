@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T13:46:31.017Z",
+  "generated": "2026-12-19T07:42:43.379Z",
   "projects": [
     {
       "slug": "kalkulator-keramik",
@@ -71,7 +71,7 @@
     {
       "slug": "wordpress",
       "title": "WordPress",
-      "summary": "An academic publishing platform on Qur'anic studies, live for six years without a rebuild. I kept the plugin stack small, pages under 200 KB, and the content model editable by its authors.",
+      "summary": "WordPress sites in production: an academic publishing platform on Qur'anic studies, plus two florist shops with WooCommerce catalogues and WhatsApp ordering. Built to stay editable and fast long after launch.",
       "repo": "",
       "demo": "https://studitafsir.com/",
       "language": "WordPress",
