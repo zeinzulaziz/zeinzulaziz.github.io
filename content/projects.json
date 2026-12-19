@@ -1,6 +1,23 @@
 {
-  "generated": "2026-12-19T07:42:43.379Z",
+  "generated": "2026-12-19T08:27:00.549Z",
   "projects": [
+    {
+      "slug": "wordpress",
+      "title": "WordPress",
+      "summary": "WordPress sites in production: an academic publishing platform on Qur'anic studies, plus two florist shops with WooCommerce catalogues and WhatsApp ordering. Built to stay editable and fast long after launch.",
+      "repo": "",
+      "demo": "https://studitafsir.com/",
+      "language": "WordPress",
+      "cover": "",
+      "private": false,
+      "tags": [
+        "wordpress",
+        "woocommerce",
+        "performance"
+      ],
+      "date": "2026-12-19",
+      "draft": false
+    },
     {
       "slug": "kalkulator-keramik",
       "title": "Ceramic Tile Calculator",
@@ -66,23 +83,6 @@
         "static-site"
       ],
       "date": "2026-11-26",
-      "draft": false
-    },
-    {
-      "slug": "wordpress",
-      "title": "WordPress",
-      "summary": "WordPress sites in production: an academic publishing platform on Qur'anic studies, plus two florist shops with WooCommerce catalogues and WhatsApp ordering. Built to stay editable and fast long after launch.",
-      "repo": "",
-      "demo": "https://studitafsir.com/",
-      "language": "WordPress",
-      "cover": "",
-      "private": false,
-      "tags": [
-        "wordpress",
-        "woocommerce",
-        "performance"
-      ],
-      "date": "2026-10-29",
       "draft": false
     },
     {

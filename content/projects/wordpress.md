@@ -1,7 +1,7 @@
 ---
 title: "WordPress"
 summary: "WordPress sites in production: an academic publishing platform on Qur'anic studies, plus two florist shops with WooCommerce catalogues and WhatsApp ordering. Built to stay editable and fast long after launch."
-date: 2026-10-29
+date: 2026-12-19
 demo: https://studitafsir.com/
 language: WordPress
 tags: ["wordpress", "woocommerce", "performance"]
