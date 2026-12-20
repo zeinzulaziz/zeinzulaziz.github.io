@@ -747,12 +747,40 @@ nav-right button.control{
 }
 
 /* The name is the hero image. Type carries the first screen; the role and the
-   two links sit in the space under it, so nothing repeats the project cards. */
+   two links sit in the space under it, so nothing repeats the project cards.
+   The opening runs wider than the reading measure of the other chapters and
+   the wordmark scales with both axes, so the name fills the frame on wide
+   screens without pushing the tail below the fold on short ones. */
+#opening .container {
+  max-width: 1400px;
+}
+
 #opening .opening-title {
-  font-size: clamp(5.5rem, 21vw, 19rem);
+  font-size: clamp(5.5rem, min(26vw, 42svh), 30rem);
   line-height: 0.82;
   letter-spacing: -0.055em;
   white-space: nowrap;
+}
+
+/* The dot is the brand mark's one copper word, spent here because the empty
+   right half of the frame needs its anchor at the end of the word, not under
+   a label. */
+#opening .title-dot {
+  color: var(--accent);
+}
+
+/* Horizon rule under the wordmark: a copper measure at the left settling into
+   a hairline that runs past the word and stops short of the chapter rail, so
+   the right half of the frame is structured ground rather than void. It is a
+   block on the h1, outside the rise mask, and carries no text or state. */
+#opening .opening-title::after {
+  content: "";
+  display: block;
+  width: min(100%, 64rem);
+  height: 1px;
+  margin-top: clamp(1.1rem, 2.6vh, 1.8rem);
+  background: linear-gradient(90deg, var(--accent) 0 4rem, var(--line-strong) 4rem);
+  opacity: 0.75;
 }
 
 #opening .opening-tail {
@@ -760,7 +788,7 @@ nav-right button.control{
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: end;
   gap: clamp(2rem, 5vw, 4rem);
-  margin-top: clamp(1.5rem, 4vh, 3rem);
+  margin-top: clamp(1.4rem, 3.2vh, 2.4rem);
 }
 
 #opening .opening-tail .lede {
@@ -769,6 +797,17 @@ nav-right button.control{
 
 #opening .opening-side .spec {
   margin-top: clamp(1.2rem, 3vh, 2rem);
+}
+
+/* In the hero the facts would wrap to three lines with the label beside the
+   value: the two-column readout is narrow and the value column inherits what
+   the label leaves. Label over value gives each fact the full cell width, so
+   every value sits on one or two lines and the panel reads as a readout. */
+@media (min-width: 860px) {
+  #opening .spec-item {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
 }
 
 @media (max-width: 900px) {
