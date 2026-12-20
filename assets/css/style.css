@@ -478,10 +478,6 @@ main,
   gap: 1.1rem;
 }
 
-nav-right button.control{
-   border: 0 !important;
-}
-
 .nav-links {
   display: flex;
   align-items: center;
@@ -762,10 +758,10 @@ nav-right button.control{
   white-space: nowrap;
 }
 
-/* The dot is the brand mark's one copper word, spent here because the empty
-   right half of the frame needs its anchor at the end of the word, not under
-   a label. */
-#opening .title-dot {
+/* The dot is the brand mark's one copper word: it anchors the end of the
+   hero wordmark, and every display heading opened through .rise-in closes
+   with the same copper full stop so the punctuation reads as one system. */
+.rise-in .title-dot {
   color: var(--accent);
 }
 
