@@ -513,8 +513,10 @@ function renderProjectPage(project) {
     ? `<div class="post-tags">${project.tags.map((t) => `<span>${escapeHtml(t)}</span>`).join("")}</div>`
     : "";
 
+  // The WordPress case study spans several client sites, so a single demo
+  // button would misrepresent it; keep the action row off that page only.
   const actions =
-    project.demo || repoHref
+    project.slug !== "wordpress" && (project.demo || repoHref)
       ? `<div class="action-row project-actions">` +
         (project.demo
           ? `<a class="btn btn-primary" href="${escapeHtml(project.demo)}" target="_blank" rel="noopener">Open live demo</a>`
