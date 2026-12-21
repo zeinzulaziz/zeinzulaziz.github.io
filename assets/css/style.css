@@ -138,7 +138,7 @@ body::after {
     radial-gradient(
       118% 86% at 50% 42%,
       transparent 34%,
-      color-mix(in srgb, var(--paper) 82%, transparent) 100%
+      color-mix(in srgb, var(--paper) 55%, transparent) 100%
     );
   background-size: 3px 3px, 100% 100%;
 }
@@ -160,9 +160,9 @@ html::before {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(40% 30% at 66% 18%, color-mix(in srgb, var(--ink) 12%, transparent), transparent 68%),
-    radial-gradient(48% 36% at 88% 34%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 70%),
-    radial-gradient(30% 26% at 40% 30%, color-mix(in srgb, var(--ink) 9%, transparent), transparent 70%);
+    radial-gradient(32% 24% at 66% 18%, color-mix(in srgb, var(--ink) 26%, transparent), transparent 58%),
+    radial-gradient(38% 28% at 84% 34%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 60%),
+    radial-gradient(24% 20% at 40% 30%, color-mix(in srgb, var(--ink) 20%, transparent), transparent 60%);
   animation: smoke-a 12s linear infinite;
   will-change: transform;
 }
@@ -174,35 +174,45 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(46% 36% at 18% 74%, color-mix(in srgb, var(--ink) 12%, transparent), transparent 68%),
-    radial-gradient(50% 42% at 72% 82%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
-    radial-gradient(32% 28% at 46% 66%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 72%);
+    radial-gradient(36% 28% at 22% 74%, color-mix(in srgb, var(--ink) 26%, transparent), transparent 58%),
+    radial-gradient(40% 32% at 72% 82%, color-mix(in srgb, var(--accent) 38%, transparent), transparent 60%),
+    radial-gradient(26% 22% at 46% 66%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 62%);
   animation: smoke-b 17s linear infinite;
   will-change: transform;
 }
 
+/* Reading comes first on a single post: the same smoke, far fainter and
+   slower, so the movement stays behind the text instead of distracting it. */
+body.post-detail::before,
+html:has(body.post-detail)::before {
+  opacity: 0.32;
+  animation-duration: 46s;
+}
+
+body.post-detail::before { animation-duration: 64s; }
+
 @keyframes smoke-a {
-  0%      { transform: translate3d(-6%, -4%, 0) scale(1.05) rotate(0deg); }
-  12.5%   { transform: translate3d(-2%, -6.5%, 0) scale(1.1) rotate(0.6deg); }
-  25%     { transform: translate3d(3%, -5%, 0) scale(1.13) rotate(1deg); }
-  37.5%   { transform: translate3d(6.5%, -1%, 0) scale(1.11) rotate(0.6deg); }
-  50%     { transform: translate3d(7%, 3%, 0) scale(1.07) rotate(0deg); }
-  62.5%   { transform: translate3d(3%, 6%, 0) scale(1.04) rotate(-0.6deg); }
-  75%     { transform: translate3d(-2.5%, 5.5%, 0) scale(1.02) rotate(-1deg); }
-  87.5%   { transform: translate3d(-6%, 1.5%, 0) scale(1.03) rotate(-0.6deg); }
-  100%    { transform: translate3d(-6%, -4%, 0) scale(1.05) rotate(0deg); }
+  0%      { transform: translate3d(-10%, -7%, 0) scale(1.05) rotate(0deg); }
+  12.5%   { transform: translate3d(-3%, -11%, 0) scale(1.1) rotate(1.2deg); }
+  25%     { transform: translate3d(5%, -8%, 0) scale(1.13) rotate(2deg); }
+  37.5%   { transform: translate3d(11%, -2%, 0) scale(1.11) rotate(1.2deg); }
+  50%     { transform: translate3d(12%, 5%, 0) scale(1.07) rotate(0deg); }
+  62.5%   { transform: translate3d(5%, 10%, 0) scale(1.04) rotate(-1.2deg); }
+  75%     { transform: translate3d(-4%, 9%, 0) scale(1.02) rotate(-2deg); }
+  87.5%   { transform: translate3d(-10%, 3%, 0) scale(1.03) rotate(-1.2deg); }
+  100%    { transform: translate3d(-10%, -7%, 0) scale(1.05) rotate(0deg); }
 }
 
 @keyframes smoke-b {
-  0%      { transform: translate3d(6%, 5%, 0) scale(1.08) rotate(0deg); }
-  12.5%   { transform: translate3d(2%, 7%, 0) scale(1.12) rotate(-0.5deg); }
-  25%     { transform: translate3d(-3%, 6%, 0) scale(1.14) rotate(-1deg); }
-  37.5%   { transform: translate3d(-7%, 1.5%, 0) scale(1.11) rotate(-0.5deg); }
-  50%     { transform: translate3d(-7.5%, -3%, 0) scale(1.06) rotate(0deg); }
-  62.5%   { transform: translate3d(-3%, -6.5%, 0) scale(1.03) rotate(0.5deg); }
-  75%     { transform: translate3d(2.5%, -6%, 0) scale(1.02) rotate(1deg); }
-  87.5%   { transform: translate3d(6%, -1%, 0) scale(1.04) rotate(0.5deg); }
-  100%    { transform: translate3d(6%, 5%, 0) scale(1.08) rotate(0deg); }
+  0%      { transform: translate3d(10%, 8%, 0) scale(1.08) rotate(0deg); }
+  12.5%   { transform: translate3d(3%, 12%, 0) scale(1.12) rotate(-1deg); }
+  25%     { transform: translate3d(-5%, 10%, 0) scale(1.14) rotate(-2deg); }
+  37.5%   { transform: translate3d(-12%, 3%, 0) scale(1.11) rotate(-1deg); }
+  50%     { transform: translate3d(-13%, -5%, 0) scale(1.06) rotate(0deg); }
+  62.5%   { transform: translate3d(-5%, -11%, 0) scale(1.03) rotate(1deg); }
+  75%     { transform: translate3d(4%, -10%, 0) scale(1.02) rotate(2deg); }
+  87.5%   { transform: translate3d(10%, -2%, 0) scale(1.04) rotate(1deg); }
+  100%    { transform: translate3d(10%, 8%, 0) scale(1.08) rotate(0deg); }
 }
 
 /* Boot sequence: the instrument's nameplate, then the lid opens along a seam.

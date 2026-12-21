@@ -356,7 +356,7 @@ function renderArticlePage(post) {
   </script>
   <script type="application/ld+json">${articleJsonLd(post)}</script>
 </head>
-<body>
+<body class="post-detail">
   <div class="boot" aria-hidden="true">
     <span class="boot-mark"></span>
     <span class="boot-name">Ze.in</span>
