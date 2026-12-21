@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T10:01:34.769Z",
+  "generated": "2026-12-21T10:50:26.723Z",
   "posts": [
     {
       "slug": "cara-ranking-1-google-maps-2027",
@@ -102,19 +102,6 @@
       "draft": false,
       "cover": "/assets/img/blog/pasted-image-1792468112146.png",
       "readingTime": 1
-    },
-    {
-      "slug": "github-repo-highest-stars",
-      "title": "20 repositori GitHub dengan bintang terbanyak",
-      "date": "2026-10-15",
-      "description": "Daftar 20 repositori GitHub dengan bintang terbanyak per 15 Oktober 2026 — dari panduan build-your-own-x sampai kumpulan API gratis — lengkap dengan ringkasan isi dan kisaran bintang tiap repo.",
-      "tags": [
-        "github"
-      ],
-      "type": "article",
-      "draft": false,
-      "cover": "",
-      "readingTime": 2
     },
     {
       "slug": "roadmap-grok",
