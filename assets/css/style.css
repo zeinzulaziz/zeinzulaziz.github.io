@@ -1812,8 +1812,8 @@ main,
 
 .share-list {
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, 36px);
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.45rem;
   margin-top: 0.75rem;
 }
@@ -2042,6 +2042,7 @@ main,
   background: var(--surface-2);
   border: 1px solid var(--line);
   padding: 0.1em 0.36em;
+  overflow-wrap: break-word;
 }
 
 .prose pre {
