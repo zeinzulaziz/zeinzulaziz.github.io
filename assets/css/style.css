@@ -163,7 +163,7 @@ html::before {
     radial-gradient(40% 30% at 66% 18%, color-mix(in srgb, var(--ink) 12%, transparent), transparent 68%),
     radial-gradient(48% 36% at 88% 34%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 70%),
     radial-gradient(30% 26% at 40% 30%, color-mix(in srgb, var(--ink) 9%, transparent), transparent 70%);
-  animation: smoke-a 42s linear infinite;
+  animation: smoke-a 12s linear infinite;
   will-change: transform;
 }
 
@@ -177,7 +177,7 @@ body::before {
     radial-gradient(46% 36% at 18% 74%, color-mix(in srgb, var(--ink) 12%, transparent), transparent 68%),
     radial-gradient(50% 42% at 72% 82%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
     radial-gradient(32% 28% at 46% 66%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 72%);
-  animation: smoke-b 58s linear infinite;
+  animation: smoke-b 17s linear infinite;
   will-change: transform;
 }
 
