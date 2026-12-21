@@ -1718,6 +1718,193 @@ main,
   margin-bottom: 1.2rem;
 }
 
+/* ---------- article rail: TOC + share ---------- */
+
+.post-layout {
+  display: grid;
+  gap: 2rem;
+}
+
+.post-article { min-width: 0; }
+
+.post-aside {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.aside-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.post-toc {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 0.85rem 0;
+}
+
+.toc-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 32px;
+  padding: 0.1rem 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.toc-toggle .aside-label { color: var(--ink-soft); }
+
+.toc-toggle svg {
+  width: 15px;
+  height: 15px;
+  color: var(--ink-faint);
+  transition: transform 0.2s var(--ease);
+}
+
+.post-toc.is-open .toc-toggle svg { transform: rotate(180deg); }
+
+.toc-label { display: none; }
+
+.toc-list {
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--line);
+}
+
+.js .post-toc:not(.is-open) .toc-list { display: none; }
+
+.toc-item a {
+  display: block;
+  padding: 0.14rem 0;
+  color: var(--ink-faint);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: color 0.18s;
+}
+
+.toc-item a:hover { color: var(--ink); }
+
+.toc-item a.is-active { color: var(--accent); }
+
+.toc-h3 { padding-left: 0.85rem; }
+
+.toc-h3 a { font-size: 0.8rem; }
+
+.post-share {
+  border-top: 1px solid var(--line);
+  padding-top: 0.85rem;
+}
+
+.share-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 36px);
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.18s, border-color 0.18s, background-color 0.18s;
+}
+
+.share-btn svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.share-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.share-btn:focus-visible,
+.toc-toggle:focus-visible,
+.toc-item a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.share-copy.is-copied {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.share-copy .icon-check { display: none; }
+.share-copy.is-copied .icon-copy { display: none; }
+.share-copy.is-copied .icon-check { display: block; }
+
+/* Below the desktop breakpoint the rail dissolves into the column: contents
+   before the article, share icons after it. */
+@media (max-width: 1079.98px) {
+  .post-aside { display: contents; }
+  .post-toc { order: 1; }
+  .post-article { order: 2; }
+  .post-share { order: 3; padding-bottom: 0.85rem; border-bottom: 1px solid var(--line); }
+}
+
+@media (min-width: 1080px) {
+  .post-container:has(.post-layout) { max-width: 76rem; }
+
+  .post-layout {
+    grid-template-columns: minmax(0, 1fr) 14.5rem;
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .post-article {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .post-aside {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: calc(var(--header-h) + 1.75rem);
+    max-height: calc(100vh - var(--header-h) - 3.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 0.25rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  .post-toc { border-bottom: 0; padding-bottom: 0; }
+  .post-toc + .post-share { margin-top: 0; }
+  .toc-toggle { display: none; }
+  .toc-label { display: block; }
+  .js .post-toc:not(.is-open) .toc-list { display: grid; }
+}
+
 /* ---------- project detail ---------- */
 
 .project-page .page-lede {
