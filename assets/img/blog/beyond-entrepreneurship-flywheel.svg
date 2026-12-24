@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Ilustrasi warung ayam geprek, roda gila, dan jalan menuju gunung">
+  <rect width="1600" height="900" fill="#f3ead9"/>
+  <rect y="640" width="1600" height="260" fill="#1e3a3a"/>
+  <polygon points="0,640 380,300 700,640" fill="#2c5f5d"/>
+  <polygon points="330,300 380,300 430,340 400,360 380,335 355,360" fill="#f3ead9"/>
+  <polygon points="560,640 920,360 1280,640" fill="#356f6a"/>
+  <polygon points="880,360 920,360 960,395 935,412 918,392 900,412" fill="#f3ead9"/>
+  <circle cx="1330" cy="180" r="86" fill="#c96f2e"/>
+  <circle cx="1330" cy="180" r="118" fill="none" stroke="#c96f2e" stroke-width="3" stroke-dasharray="4 14" opacity=".55"/>
+
+  <!-- flywheel -->
+  <g transform="translate(1185 585)">
+    <circle r="185" fill="none" stroke="#d9c9a3" stroke-width="34"/>
+    <circle r="185" fill="none" stroke="#c96f2e" stroke-width="34" stroke-dasharray="290 872" transform="rotate(-40)"/>
+    <g stroke="#d9c9a3" stroke-width="20">
+      <line y1="-165" y2="165"/>
+      <line x1="-165" x2="165"/>
+      <line x1="-117" y1="-117" x2="117" y2="117"/>
+      <line x1="117" y1="-117" x2="-117" y2="117"/>
+    </g>
+    <circle r="42" fill="#f3ead9" stroke="#1e3a3a" stroke-width="10"/>
+  </g>
+
+  <!-- path to mountain -->
+  <polygon points="760,900 1010,640 1080,640 900,900" fill="#e8dcc0"/>
+
+  <!-- stall -->
+  <g>
+    <polygon points="300,430 700,430 760,350 240,350" fill="#c96f2e"/>
+    <rect x="300" y="430" width="400" height="18" fill="#1e3a3a"/>
+    <rect x="330" y="448" width="26" height="240" fill="#1e3a3a"/>
+    <rect x="644" y="448" width="26" height="240" fill="#1e3a3a"/>
+    <rect x="310" y="580" width="380" height="26" fill="#24484a"/>
+    <rect x="330" y="606" width="340" height="82" fill="#356f6a"/>
+    <rect x="355" y="470" width="290" height="74" fill="#f3ead9"/>
+    <circle cx="405" cy="507" r="16" fill="#c96f2e"/>
+    <circle cx="450" cy="507" r="16" fill="#1e3a3a"/>
+    <circle cx="495" cy="507" r="16" fill="#c96f2e"/>
+    <rect x="540" y="492" width="70" height="30" rx="4" fill="#24484a"/>
+    <line x1="500" y1="448" x2="500" y2="478" stroke="#1e3a3a" stroke-width="5"/>
+    <circle cx="500" cy="486" r="9" fill="#c96f2e"/>
+    <!-- steam -->
+    <path d="M410 575 q14 -26 0 -52 q-12 -24 2 -46" fill="none" stroke="#f3ead9" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+    <path d="M470 575 q14 -26 0 -52 q-12 -24 2 -46" fill="none" stroke="#f3ead9" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+  </g>
+
+  <!-- vendor handing key to team -->
+  <g>
+    <circle cx="770" cy="620" r="26" fill="#8a5a3b"/>
+    <path d="M744 646 h52 l10 96 h-72 z" fill="#c96f2e"/>
+    <line x1="800" y1="665" x2="845" y2="690" stroke="#8a5a3b" stroke-width="13" stroke-linecap="round"/>
+    <g stroke="#c96f2e" stroke-width="7" stroke-linecap="round">
+      <line x1="845" y1="690" x2="872" y2="706"/>
+      <line x1="860" y1="698" x2="858" y2="716"/>
+      <line x1="872" y1="706" x2="870" y2="724"/>
+    </g>
+    <circle cx="895" cy="630" r="24" fill="#6e4530"/>
+    <path d="M872 654 h46 l8 90 h-62 z" fill="#24484a"/>
+    <line x1="878" y1="668" x2="850" y2="690" stroke="#6e4530" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="955" cy="640" r="22" fill="#a9714b"/>
+    <path d="M934 662 h44 l8 82 h-60 z" fill="#d9c9a3"/>
+  </g>
+
+  <rect width="1600" height="900" fill="none" stroke="#1e3a3a" stroke-width="10"/>
+</svg>
