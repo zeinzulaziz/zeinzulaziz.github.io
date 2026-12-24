@@ -12,9 +12,11 @@ cover: /assets/img/blog/beyond-entrepreneurship-flywheel.webp
 draft: false
 ---
 
-> **Sumber:** Artikel ini diringkas dari video [Phroxima Books](https://youtu.be/pgIwdJl0als), *"Kenapa Pendiri Netflix Menyuruh CEO Muda Hafal 86 Halaman Ini? | Buku Beyond Entrepreneurship 2.0"* (19 Desember 2026), yang mengulas buku *Beyond Entrepreneurship 2.0* karya Jim Collins dan Bill Lazier (edisi 2.0 terbit 2020). Cerita warung ayam geprek dipakai sebagai contoh berjalan di video, dan dipertahankan di sini. Video adalah ulasan, bukan pengganti bukunya.
+> **Sumber:** Artikel ini diringkas dari video YouTube [Phroxima Books — *"Kenapa Pendiri Netflix Menyuruh CEO Muda Hafal 86 Halaman Ini? | Buku Beyond Entrepreneurship 2.0"**](https://youtu.be/pgIwdJl0als) (19 Desember 2026), yang mengulas buku *Beyond Entrepreneurship 2.0* karya Jim Collins dan Bill Lazier (edisi 2.0 terbit 2020). Cerita warung ayam geprek dipakai sebagai contoh berjalan di video, dan dipertahankan di sini. Video adalah ulasan, bukan pengganti bukunya.
 
 ![Ilustrasi warung ayam geprek yang dilanjutkan timnya, dengan roda gila dan jalan menuju puncak gunung di kejauhan](/assets/img/blog/beyond-entrepreneurship-flywheel.webp)
+
+**Sumber YouTube:** [Phroxima Books — *"Kenapa Pendiri Netflix Menyuruh CEO Muda Hafal 86 Halaman Ini? | Buku Beyond Entrepreneurship 2.0"*](https://youtu.be/pgIwdJl0als) · https://youtu.be/pgIwdJl0als
 
 Pendiri Netflix, Reed Hastings, pernah memberi nasihat yang tidak biasa kepada para CEO muda: hafalkan 86 halaman pertama *Beyond Entrepreneurship*. Bukan sekadar dibaca, dihafalkan. Di edisi 2.0, dua bab pembuka itu menjadi bab tiga dan empat. Isinya bukan trik jualan, melainkan cara memimpin dan ke mana perusahaan mau dibawa.
 
