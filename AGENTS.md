@@ -142,7 +142,7 @@ Alur: edit `content/projects/<slug>.md` (di `/admin/` atau manual), jalankan
 `node tools/build.mjs`, commit. CI juga otomatis build saat file proyek berubah.
 
 ## Halaman utama: chapter dan scroll-spy
-Empat chapter (`#opening`, `#projects`, `#about`, `#contact`). Highlight nav
+Lima chapter (`#opening`, `#projects`, `#about`, `#testimonials`, `#contact`). Highlight nav
 dikerjakan CSS scroll timeline: tiap chapter mendeklarasikan
 `view-timeline` sendiri, `timeline-scope` di `html` mengangkat namanya ke dokumen,
 dan tiap link membaca jendela `48dvh` → `calc(100% - 48dvh)` dari chapter-nya.

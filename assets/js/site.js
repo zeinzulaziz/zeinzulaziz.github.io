@@ -253,12 +253,146 @@
     window.setInterval(tick, 10000);
   }
 
+  /* ---------- testimonial slider (home) ---------- */
+
+  // Scroll snap and native scrolling already work without this script; here
+  // we only wire the buttons/markers, keep the counter in step, and announce
+  // the settled review to screen readers.
+  function initReviews() {
+    var slider = document.querySelector("[data-reviews]");
+    if (!slider) return;
+    var track = slider.querySelector("[data-review-track]");
+    var prev = slider.querySelector("[data-review-prev]");
+    var next = slider.querySelector("[data-review-next]");
+    var count = slider.querySelector("[data-review-count]");
+    var status = slider.querySelector("[data-review-status]");
+    var markers = slider.querySelector("[data-review-markers]");
+    var cards = track ? Array.prototype.slice.call(track.children) : [];
+    if (!track || !cards.length || !prev || !next) return;
+
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var total = cards.length;
+    var current = 0;
+    var announced = 0;
+    // Where the last button press is taking the track. Rapid clicks build on
+    // this instead of on the in-flight scroll position, which would lag behind.
+    var pendingIndex = null;
+
+    var markerButtons = [];
+    if (markers) {
+      cards.forEach(function (card, i) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-label", "Go to review " + (i + 1));
+        btn.addEventListener("click", function () { scrollToCard(i); });
+        markers.appendChild(btn);
+        markerButtons.push(btn);
+      });
+    }
+
+    function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+    function leftOf(card) {
+      return card.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+    }
+
+    function maxScroll() {
+      return Math.max(0, track.scrollWidth - track.clientWidth);
+    }
+
+    function nearestIndex() {
+      var pos = track.scrollLeft;
+      var best = 0;
+      var bestDist = Infinity;
+      for (var i = 0; i < total; i++) {
+        var d = Math.abs(leftOf(cards[i]) - pos);
+        if (d < bestDist - 0.5) { bestDist = d; best = i; }
+      }
+      return best;
+    }
+
+    function paint(index) {
+      current = index;
+      if (count) count.textContent = pad(index + 1) + " / " + pad(total);
+      markerButtons.forEach(function (btn, i) {
+        if (i === index) btn.setAttribute("aria-current", "true");
+        else btn.removeAttribute("aria-current");
+      });
+    }
+
+    function paintButtons() {
+      prev.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= maxScroll() - 1;
+    }
+
+    function announce() {
+      pendingIndex = null;
+      var index = nearestIndex();
+      paint(index);
+      paintButtons();
+      if (index !== announced) {
+        announced = index;
+        if (status) status.textContent = "Review " + (index + 1) + " of " + total;
+      }
+      // A control that becomes disabled cannot keep focus; hand it to the other.
+      if (next.disabled && document.activeElement === next) prev.focus();
+      else if (prev.disabled && document.activeElement === prev) next.focus();
+    }
+
+    function scrollToCard(index) {
+      index = Math.max(0, Math.min(total - 1, index));
+      pendingIndex = index;
+      track.scrollTo({
+        left: Math.min(leftOf(cards[index]), maxScroll()),
+        behavior: reduceMotion.matches ? "auto" : "smooth"
+      });
+    }
+
+    function targetIndex() {
+      return pendingIndex !== null ? pendingIndex : nearestIndex();
+    }
+
+    prev.addEventListener("click", function () {
+      scrollToCard(targetIndex() - 1);
+    });
+    next.addEventListener("click", function () {
+      scrollToCard(targetIndex() + 1);
+    });
+
+    // Live feedback during the scroll: at most one marker/counter write per frame.
+    var ticking = false;
+    track.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        ticking = false;
+        var index = nearestIndex();
+        if (index !== current) paint(index);
+      });
+    }, { passive: true });
+
+    // Buttons and the spoken announcement wait until the scroll settles.
+    if ("onscrollend" in window) {
+      track.addEventListener("scrollend", announce);
+    } else {
+      var settleTimer = null;
+      track.addEventListener("scroll", function () {
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(announce, 140);
+      }, { passive: true });
+    }
+
+    paint(0);
+    paintButtons();
+  }
+
   function init() {
     initTheme();
     initNav();
     setYear();
     initClock();
     initArticleUI();
+    initReviews();
     initAnalytics();
   }
 

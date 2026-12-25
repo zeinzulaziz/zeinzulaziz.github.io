@@ -1465,7 +1465,7 @@ main,
 @supports (animation-timeline: view()) and (timeline-scope: --chapter-opening) {
   html {
     timeline-scope: --chapter-opening, --chapter-projects, --chapter-about,
-      --chapter-contact;
+      --chapter-testimonials, --chapter-contact;
   }
 
   body.home .nav-links a[href^="#"] {
@@ -1485,6 +1485,7 @@ main,
   body.home .nav-links a[href$="#opening"] { animation-timeline: --chapter-opening; }
   body.home .nav-links a[href$="#projects"] { animation-timeline: --chapter-projects; }
   body.home .nav-links a[href$="#about"] { animation-timeline: --chapter-about; }
+  body.home .nav-links a[href$="#testimonials"] { animation-timeline: --chapter-testimonials; }
   body.home .nav-links a[href$="#contact"] { animation-timeline: --chapter-contact; }
 
 }
@@ -1556,6 +1557,7 @@ main,
     body.home .chapter-rail a[href$="#opening"] { animation-timeline: --chapter-opening; }
     body.home .chapter-rail a[href$="#projects"] { animation-timeline: --chapter-projects; }
     body.home .chapter-rail a[href$="#about"] { animation-timeline: --chapter-about; }
+    body.home .chapter-rail a[href$="#testimonials"] { animation-timeline: --chapter-testimonials; }
     body.home .chapter-rail a[href$="#contact"] { animation-timeline: --chapter-contact; }
   }
 }
@@ -2184,9 +2186,10 @@ main,
     #opening  { view-timeline: --chapter-opening  block; }
     #projects { view-timeline: --chapter-projects block; }
     #about    { view-timeline: --chapter-about    block; }
+    #testimonials { view-timeline: --chapter-testimonials block; }
     #contact  { view-timeline: --chapter-contact  block; }
 
-    #opening, #projects, #about, #contact {
+    #opening, #projects, #about, #testimonials, #contact {
       view-timeline-inset: 0;
     }
   }
@@ -2395,15 +2398,19 @@ main,
    and its lede share a line on wide screens so the chapter opens differently
    from the stacked hero and about frames. */
 @media (min-width: 900px) {
-  body.home #projects .chapter-head {
+  body.home #projects .chapter-head,
+  body.home #testimonials .chapter-head {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     column-gap: clamp(2rem, 5vw, 4rem);
     align-items: end;
   }
-  body.home #projects .chapter-head .eyebrow { grid-column: 1 / -1; }
-  body.home #projects .chapter-head .display { grid-column: 1; }
-  body.home #projects .chapter-head .lede {
+  body.home #projects .chapter-head .eyebrow,
+  body.home #testimonials .chapter-head .eyebrow { grid-column: 1 / -1; }
+  body.home #projects .chapter-head .display,
+  body.home #testimonials .chapter-head .display { grid-column: 1; }
+  body.home #projects .chapter-head .lede,
+  body.home #testimonials .chapter-head .lede {
     grid-column: 2;
     justify-self: end;
     padding-bottom: 0.35em;
@@ -2491,4 +2498,220 @@ body.home #about .stat-num {
     padding-top: 1.1rem;
     padding-bottom: 1.1rem;
   }
+}
+
+/* ---------- testimonials slider (home) ---------- */
+
+/* Hidden on screen, still read by assistive tech (slide announcements). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.review-star-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.review-slider {
+  max-width: 46rem;
+}
+
+/* The track is a native horizontal scroller with CSS scroll snap, so touch
+   and keyboard scrolling work before any script runs; the buttons, markers
+   and counter are enhancements on top (site.js). */
+.review-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: manipulation;
+}
+
+.review-track::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .review-track { scroll-behavior: smooth; }
+}
+
+.review-card {
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+  background: var(--surface-2);
+  border-radius: 4px;
+}
+
+.review-stars {
+  display: inline-flex;
+  gap: 0.2rem;
+  color: var(--accent);
+}
+
+.review-stars svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  fill: currentColor;
+}
+
+.review-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.review-by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.review-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.review-src {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.review-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: 0.85rem;
+}
+
+.review-markers {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+}
+
+/* 24px hit target; the visible dot is the pseudo-element. The current marker
+   widens into a copper bar, so state is not carried by colour alone. */
+.review-markers button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 32px;
+  padding: 0;
+  color: var(--ink-faint);
+  background: none;
+  border: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.review-markers button::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: currentColor;
+  opacity: 0.55;
+  transition: width 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+
+.review-markers button:hover { color: var(--ink); }
+.review-markers button:hover::before { opacity: 1; }
+
+.review-markers button[aria-current="true"] {
+  color: var(--accent);
+}
+
+.review-markers button[aria-current="true"]::before {
+  width: 1.1rem;
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .review-markers { display: none; }
+}
+
+.review-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
+}
+
+.review-btns {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+.review-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 0.18s, border-color 0.18s, opacity 0.18s;
+}
+
+.review-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.review-btn:not(:disabled):hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.review-btn:disabled {
+  opacity: 0.35;
+  border-color: var(--line);
+  cursor: default;
 }

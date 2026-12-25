@@ -173,7 +173,7 @@ plain hairline.
 - Scroll-linked depth on the home page: the opening hero drifts up and dims
   over the first viewport (`scroll(root)`) as the next chapter arrives, the
   copper measure under each stat draws in as the stats enter (`view()`), and
-  the fixed chapter rail reads the same four named chapter timelines as the
+  the fixed chapter rail reads the same named chapter timelines as the
   nav, so the current chapter lights its dot, numeral and label in copper.
 - Chapter state is CSS. Each chapter declares a `view-timeline` of its own;
   `timeline-scope` on `html` lifts those names to the document; and the nav
@@ -244,10 +244,13 @@ previous filled index plate. One per chapter, nowhere else.
 - 02 About: two paragraphs beside a larger photo, three real stats with copper
   measures under the numbers, then Experience (with instrument dots, the current
   role lit) and Certifications as one records band.
-- 03 Contact: the closing band split in two on wide screens. Left: the display
+- 03 Reviews: client testimonials from the Digizein Google Maps listing as a
+  one-card scroll-snap slider on a `surface-2` panel, with markers, a counter
+  and prev/next buttons. Stars carry the accent.
+- 04 Contact: the closing band split in two on wide screens. Left: the display
   title, availability sentence, and actions. Right: "How a project starts" as a
   hairline panel. On phones the two columns stack in reading order.
-- A fixed chapter rail (00-03) sits at the right edge at 1400px and wider,
+- A fixed chapter rail (00-04) sits at the right edge at 1400px and wider,
   mirroring the nav's active chapter state.
 - Reading pages: the blog list and the article page share the tokens, the header,
   and the footer, and nothing else — no chapters.
@@ -302,6 +305,20 @@ stay; what changed is rhythm and feedback inside them, all scoped to
 - **Contact**: two-column split with the process list as a hairline panel.
 - **Motion**: stats and rail use CSS scroll timelines; the only looping
   animations are the two ambient beats noted under Motion.
+
+## Reviews chapter (December 2026)
+
+A fifth chapter (`#testimonials`, index `03`, nav/rail label "Reviews") sits
+between About and Contact; Contact becomes `04`. Its body is a testimonial
+slider: one quote per view at `max-width: 46rem` on a `surface-2` panel, quote
+set in the display face, attribution split by a hairline. The track is a native
+horizontal scroller with `scroll-snap-type: x mandatory` and no library; the
+arrows, markers, counter and "Review N of 10" status come from `site.js`, and
+the buttons fall back to plain scrolling when it does not run. Stars are the
+only copper inside the slider; the current marker widens into a copper bar so
+state is not colour alone. The 10 quotes are English translations of real
+Google Maps reviews (5.0 from 52 reviews at the time), trimmed only where marked
+with an ellipsis.
 
 ## Scope
 

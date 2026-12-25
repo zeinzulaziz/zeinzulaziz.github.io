@@ -17,11 +17,12 @@ state chapter.
    `scroll-padding-top` header:
 
    ```css
-   #opening  { view-timeline: --chapter-opening  block; }
-   #projects { view-timeline: --chapter-projects block; }
-   #about    { view-timeline: --chapter-about    block; }
-   #contact  { view-timeline: --chapter-contact  block; }
-   #opening, #projects, #about, #contact { view-timeline-inset: 0; }
+   #opening      { view-timeline: --chapter-opening      block; }
+   #projects     { view-timeline: --chapter-projects     block; }
+   #about        { view-timeline: --chapter-about        block; }
+   #testimonials { view-timeline: --chapter-testimonials block; }
+   #contact      { view-timeline: --chapter-contact      block; }
+   #opening, #projects, #about, #testimonials, #contact { view-timeline-inset: 0; }
    ```
 
 2. **`timeline-scope` di `html`.** Nav berada di luar rantai ancestor chapter,
@@ -30,7 +31,7 @@ state chapter.
    ```css
    html {
      timeline-scope: --chapter-opening, --chapter-projects, --chapter-about,
-       --chapter-contact;
+       --chapter-testimonials, --chapter-contact;
    }
    ```
 
