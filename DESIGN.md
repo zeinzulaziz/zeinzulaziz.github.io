@@ -311,12 +311,12 @@ stay; what changed is rhythm and feedback inside them, all scoped to
 A fifth chapter (`#testimonials`, index `03`, nav/rail label "Reviews") sits
 between About and Contact; Contact becomes `04`. Its body is a testimonial
 slider: one quote per view at `max-width: 46rem` on a `surface-2` panel, quote
-set in the display face, attribution split by a hairline. The track is a native
+set in the display face, attribution under a hairline. The track is a native
 horizontal scroller with `scroll-snap-type: x mandatory` and no library; the
 arrows, markers, counter and "Review N of 10" status come from `site.js`, and
 the buttons fall back to plain scrolling when it does not run. Stars are the
 only copper inside the slider; the current marker widens into a copper bar so
-state is not colour alone. The 10 quotes are English translations of real
+state is not colour alone. The 6 quotes are English translations of real
 Google Maps reviews (5.0 from 52 reviews at the time), trimmed only where marked
 with an ellipsis.
 

@@ -2580,11 +2580,6 @@ body.home #about .stat-num {
 }
 
 .review-by {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
   margin-top: auto;
   padding-top: 1rem;
   border-top: 1px solid var(--line);
@@ -2595,14 +2590,6 @@ body.home #about .stat-num {
   font-size: 0.95rem;
   line-height: 1.3;
   color: var(--ink);
-}
-
-.review-src {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
 }
 
 .review-bar {
