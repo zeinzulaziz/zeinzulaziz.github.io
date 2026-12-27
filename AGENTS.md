@@ -156,6 +156,10 @@ chapter di `index.html`.
 ## Animasi scroll
 Progres halaman, reveal, word-rise tipe `.display`, dan highlight nav → CSS native (`animation-timeline: scroll()/view()`), bukan `scroll` event atau `IntersectionObserver`. Wajib `@supports`, `prefers-reduced-motion`, `animation-duration: 1ms`. Tidak ada JS untuk animasi maupun state chapter. Pola: skill `scroll-driven-animations`.
 
+## Hemat token — tweak CSS kecil
+- CSS bersama hanya di `assets/css/style.css`. Untuk mengubah selector nav/toggle dsb: grep scoped file itu saja, read rentang selectornya, edit, lalu `git diff`. Jangan grep/read HTML hasil generate di `post/**` dan `project/**` (sumbernya `tools/build.mjs` + `assets/`), dan jangan baca `site.js`, `DESIGN.md`, atau `index.html` kecuali terbukti terkait.
+- Tanpa screenshot/server berulang dan tanpa commit/push, kecuali diminta eksplisit. Anggaran lengkap tweak kecil 1 file ada di aturan global `~/.config/opencode/AGENTS.md` bagian Hemat Token.
+
 ## Komunikasi
 - Bahasa Indonesia untuk komunikasi dengan user
 - Konten website (UI) menggunakan Bahasa Inggris
@@ -167,3 +171,10 @@ Progres halaman, reveal, word-rise tipe `.display`, dan highlight nav → CSS na
 - Sveltia CMS dimuat dari CDN (`unpkg.com`), jadi `/admin/` butuh koneksi internet
 - Analytics: GoatCounter (privacy-friendly, opt-in). Aktifkan dengan mengisi kode situs di `ANALYTICS` dalam `assets/js/site.js`; kosong = mati
 - Font self-hosted (assets/fonts, SIL OFL). Kalau ganti/gaya font, ubah `@font-face` di `style.css` — jangan tarik Google Fonts lagi
+
+## Status & TODO (2026-12-27)
+- Live `https://zeinzulaziz.github.io/`, repo `github.com/zeinzulaziz/zeinzulaziz.github.io`.
+- Dikerjakan 2026-12-16 dan **belum di-commit** (pemilik yang memegang commit): homepage refresh "live instrument" (chapter rail 00–03, jam WIB live, motion scroll-timeline) dan boot sequence `.boot` menggantikan loading veil `html::after` di semua template. `DESIGN.md` sudah diperbarui.
+- File asing di `git status` jangan ikut di-commit atau dihapus: `opencode.json`, `.taste-skill/`, `opencode.json.bak-chrome`, `docs/REVISION_PROMPT.md`.
+- Sertifikat, foto profesional, dan nomor WhatsApp sengaja ditunda — menunggu data asli pemilik, jangan dikarang.
+- TODO (pemilik): T-009 kumpulkan proof real (testimoni/logo hanya jika diizinkan), T-011 putuskan rate/project minimum, T-012 evaluasi CTA hero, T-013 ide blog/authority post (opsional).
